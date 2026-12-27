@@ -83,6 +83,17 @@ Newer auth-gated firmware (such as Feishu edition `05.00`) returns `0xFF` to `1A
 - Physical button press-to-stream has ~0.5–1 s hardware startup latency (why Always-On Mic Mode is recommended when working at your desk).
 - Avoid updating official recorder firmware prematurely — newer firmware may alter BLE handshake/auth frames.
 
+## Development & Verification
+
+- Engineering contract and directory conventions: [`AGENTS.md`](AGENTS.md).
+- Audio pipeline, module boundaries, signing flow and credential safety: [`docs/pipeline.md`](docs/pipeline.md).
+- Environment variable placeholders: [`.env.example`](.env.example) (copy to `.env` locally; never commit real values).
+- Offline self-check (file contract, sensitive-data scan, fixture smoke tests and `swift test`):
+
+```bash
+bash scripts/verify.sh
+```
+
 ## Acknowledgements
 
 - Built on top of **OpenBeanKit** from [imraywang/openbean](https://github.com/imraywang/openbean) (Apache-2.0), with `0B/8B` binding-key authentication adapted from [@verkyyi](https://github.com/verkyyi)'s contribution in [imraywang/openbean#3](https://github.com/imraywang/openbean/pull/3).

@@ -83,6 +83,17 @@ open ~/Applications/BeanMic.app
 - 物理按键本身存在约 0.5～1 秒的硬件起录延迟，因此桌面办公场景更推荐使用「常驻外置麦 + 键盘快捷键」模式。
 - 建议暂不随意升级官方新固件，避免蓝牙认证协议变更影响连接。
 
+## 开发与验证
+
+- 工程契约与目录约定见 [`AGENTS.md`](AGENTS.md)。
+- 音频管线、模块分工、签名流程与凭据安全约定见 [`docs/pipeline.md`](docs/pipeline.md)。
+- 环境变量占位符见 [`.env.example`](.env.example)（本地复制为 `.env` 后填写，严禁提交真实值）。
+- 离线自检（文件契约、敏感扫描、夹具冒烟与 `swift test`）：
+
+```bash
+bash scripts/verify.sh
+```
+
 ## 致谢
 
 - 底层设备协议库基于 [imraywang/openbean](https://github.com/imraywang/openbean) 的 `OpenBeanKit`（Apache-2.0），`0B/8B` 绑定密钥连接认证适配自 [@verkyyi](https://github.com/verkyyi) 在 [imraywang/openbean#3](https://github.com/imraywang/openbean/pull/3) 中的贡献。
