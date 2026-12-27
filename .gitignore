@@ -6,3 +6,36 @@
 dist/
 *.dmg
 *.log
+
+# 本地环境与凭据（.env.example 为占位符样例，必须保留入库）
+.env
+.env.*
+!.env.example
+d3200-auth.json
+auth*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+
+# 数据与临时产物
+*.sqlite*
+*.db
+*.jsonl
+logs/
+tmp/
+*.tmp
+*.bak
+*.orig
+*.rej
+
+# 音视频与录音数据
+*.wav
+*.ogg
+*.opus
+*.m4a
+*.mp3
+*.mp4
+*.mov

@@ -1,0 +1,10 @@
+{
+  "_comment": "Synthetic sequence-range fixture matching SeqRanges semantics (sorted, non-overlapping closed intervals).",
+  "ranges": [[0, 123], [128, 255]],
+  "count": 252,
+  "missing": {
+    "start": 0,
+    "count": 256,
+    "ranges": [[124, 127]]
+  }
+}

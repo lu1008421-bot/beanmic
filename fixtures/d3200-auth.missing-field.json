@@ -1,0 +1,4 @@
+{
+  "_comment": "Synthetic negative fixture: missing bindingKeyHex field and must be rejected by BindingCredentials parsing rules.",
+  "accountId": "synthetic-account-placeholder"
+}

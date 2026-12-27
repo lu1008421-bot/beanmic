@@ -1,0 +1,6 @@
+{
+  "_comment": "Synthetic fixture for verify.sh only. All values are obvious placeholders, not real credentials.",
+  "accountId": "0000000000000000000000000000000000000000",
+  "bindingKeyHex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "email": "synthetic@example.invalid"
+}
