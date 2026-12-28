@@ -36,6 +36,7 @@ bash scripts/build-app.sh
 
 - 验证必须离线、零外部副作用；`swift test` 的构建缓存只写工作区内已忽略的 `.build/`。
 - 运行 Python 辅助脚本时设置 `PYTHONDONTWRITEBYTECODE=1`，避免生成字节码文件。
+- 启用本地 pre-push 门禁：`git config --local core.hooksPath .githooks`（push 前自动执行 `scripts/verify.sh`）。
 
 ## 环境变量
 
