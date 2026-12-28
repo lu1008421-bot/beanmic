@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Pre-push mechanical guardrail for BeanMic.
+# Runs offline verification before pushing non-delete refs unless explicitly bypassed with an audited reason.
+set -euo pipefail
+
+REMOTE_NAME="${1:-unknown}"
+REMOTE_URL="${2:-unknown}"
+
+ZERO_SHA="0000000000000000000000000000000000000000"
+line_count=0
+all_deletes=1
+
+if [ ! -t 0 ]; then
+  while read -r local_ref local_sha remote_ref remote_sha || [ -n "${local_ref:-}" ]; do
+    line_count=$((line_count + 1))
+    if [ "${local_sha:-}" != "$ZERO_SHA" ]; then
+      all_deletes=0
+    fi
+  done
+fi
+
+if [ "$line_count" -gt 0 ] && [ "$all_deletes" -eq 1 ]; then
+  exit 0
+fi
+
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+if [ "${ALLOW_PRE_PUSH_BYPASS:-0}" = "1" ]; then
+  raw_reason="${PRE_PUSH_BYPASS_REASON:-}"
+  trimmed_reason="$(printf '%s' "$raw_reason" | tr -d '[:space:]')"
+  if [ -z "$trimmed_reason" ]; then
+    printf 'ERROR: ALLOW_PRE_PUSH_BYPASS=1 requires a non-empty PRE_PUSH_BYPASS_REASON.\n' >&2
+    exit 1
+  fi
+
+  if [ -z "${HOME:-}" ]; then
+    printf 'ERROR: HOME is not set; cannot write pre-push bypass audit log.\n' >&2
+    exit 1
+  fi
+
+  state_dir="${HOME}/.local/state"
+  log_file="${state_dir}/git-pre-push-bypass.log"
+  mkdir -p "$state_dir"
+  chmod 700 "$state_dir"
+  if [ ! -e "$log_file" ]; then
+    (umask 077 && : > "$log_file")
+  fi
+  chmod 600 "$log_file"
+
+  timestamp="$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
+  current_branch="$(git symbolic-ref --quiet --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null || printf 'DETACHED')"
+  sanitized_reason="$(printf '%s' "$raw_reason" | tr '\r\n' '  ')"
+
+  printf '%s\trepo=%s\tbranch=%s\tremote=%s\turl=%s\treason=%s\n' \
+    "$timestamp" "$REPO_ROOT" "$current_branch" "$REMOTE_NAME" "$REMOTE_URL" "$sanitized_reason" \
+    >> "$log_file"
+  printf 'WARNING: pre-push verification bypassed; audit entry appended to %s\n' "$log_file" >&2
+  exit 0
+fi
+
+VERIFY_SCRIPT="${REPO_ROOT}/scripts/verify.sh"
+if [ ! -f "$VERIFY_SCRIPT" ]; then
+  printf 'ERROR: required verification script not found: %s\n' "$VERIFY_SCRIPT" >&2
+  exit 1
+fi
+
+exec bash "$VERIFY_SCRIPT"
